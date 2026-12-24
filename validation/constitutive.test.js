@@ -13,3 +13,4 @@ let perfect={...p,kind:"perfect",C:0,gamma:0},s=P.initial();for(let i=0;i<100;i+
 let pr={...p,C:15000,gamma:0},v=P.initial();for(let i=0;i<100;i++)v=P.uniaxial(v,.0002,pr);close(v.X[0],2/3*pr.C*v.ep[0],1e-6);
 let data=Array.from({length:31},(_,i)=>({x:i*.01,y:650*(.01+i*.01)**.25}));let fit=P.fitSwift(data);close(fit.K,650,1e-5);close(fit.n,.25,1e-7);
 console.log("PASS: tensor transformation, eigenvalues, isotropic limits, Euler identity, tension rotation, shear constraints, membrane equilibrium, J2 return mapping, reversal, Prager and Swift fitting.");
+const hs={kind:"Hockett",y0:100,Q:200,b:10,aHS:1};close(P.law(hs,.13),P.law({...hs,kind:"Voce"},.13));

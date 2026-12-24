@@ -2,7 +2,7 @@
 
 Interactive educational companion to **Chapter 5 — Plasticity** (*Plasticidade*). Maintainer: Pedro Prates, University of Aveiro, Portugal.
 
-[Launch the companion](https://pedroprates86.github.io/PlasticityBookCompanion/) · Version 0.6
+[Launch the companion](https://pedroprates86.github.io/PlasticityBookCompanion/) · Version 0.7
 
 ## Chapter map
 
@@ -17,7 +17,7 @@ Interactive educational companion to **Chapter 5 — Plasticity** (*Plasticidade
 
 ## Organization
 
-The page maintains stable section anchors for book links and QR codes. Each new laboratory has a separate HTML page, uses `assets/constitutive.js` for physics and `assets/ui.js` for controls and charts, and `assets/workspace.js` for accessible result tabs, contextual parameter groups and chart exports. Version 0.3 improves the interface, including responsive layouts, paired numeric inputs and sliders, and visual separation of experiments. Version 0.4 uses native MathML for mathematical notation (no external library), typeset graph labels and a restrained technical-book layout. Version 0.5 adds a more contemporary responsive workspace, chapter navigation across labs and a collapsible mobile parameter panel, preserving all numerical formulations. Version 0.6 adds a graphite-and-teal appearance with persistent light/dark mode, contextual MathML model equations, PNG and SVG figure exports with independent light/dark selection, and PNG export of the 3D yield surface. CSV and numerical formulations are unchanged. The constitutive library remains unchanged. No external libraries or server-side computation. Download the whole repository to run locally (assets are shared). Section 5.4 and its external repository were not modified in this revision.
+The page maintains stable section anchors for book links and QR codes. Each new laboratory has a separate HTML page, uses `assets/constitutive.js` for physics and `assets/ui.js` for controls and charts, and `assets/workspace.js` for accessible result tabs, contextual parameter groups and chart exports. Version 0.3 improves the interface, including responsive layouts, paired numeric inputs and sliders, and visual separation of experiments. Version 0.4 uses native MathML for mathematical notation (no external library), typeset graph labels and a restrained technical-book layout. Version 0.5 adds a more contemporary responsive workspace, chapter navigation across labs and a collapsible mobile parameter panel, preserving all numerical formulations. Version 0.7 adds a graphite-and-teal appearance with persistent light/dark mode, contextual MathML model equations, PNG and SVG figure exports with independent light/dark selection, and PNG export of the 3D yield surface. CSV and numerical formulations are unchanged. The constitutive library remains unchanged. No external libraries or server-side computation. Download the whole repository to run locally (assets are shared). Section 5.4 and its external repository were not modified in this revision.
 
 ## Numerical validation
 
@@ -36,3 +36,16 @@ The hardening solver uses backward Euler for the Armstrong–Frederick law, smal
 Identification uses synthetic data only. General inverse FEM, ML training, independent UMMDp/FE validation, full reproduction of the book's figures and experimental datasets remain future work.
 
 The chapter manuscript is not redistributed here. Final bibliographic and equation references can be added when confirmed.
+
+## v0.7 — Full book companion
+
+The portal now covers all six chapters, retaining the existing repository name and chapter 5 URLs. Newly implemented experiences:
+- Chapter 1: synthetic tension, engineering/true measures, force maximum, hardening rate, logarithmic fitting.
+- Chapter 2: stress tensors, full principal basis, invariants, arbitrary plane traction and Mohr circles, 3D reference rotations.
+- Chapter 3: finite kinematics, polar decomposition, infinitesimal, Green–Lagrange and logarithmic strain.
+- Chapter 4: isotropic/orthotropic elasticity, one illustrative general-anisotropy coupling, positive-definite compliance checks, in-plane properties and elastic energy.
+- Chapter 6: actual 1D variable-section bar FE solution and mesh convergence; analytical flange-edge anisotropy; idealized elastic-perfectly plastic bending; simply supported elastic plate buckling. These are **not** reproductions of the industrial MEF simulations in the book.
+- Chapter 5.1 focuses on plasticity; tensor exploration now belongs to chapter 2. Other chapter 5 labs and the separate Constitutive Equivalence Lab remain independent.
+- Original synthetic examples and calculations only; no book figures, confidential manuscript or experimental datasets distributed. Industrial benchmarks, complete general anisotropy, additional yield/hardening criteria, and ML notebooks remain future extensions.
+
+Run `node validation/foundations.test.js` for foundational checks, in addition to the prior constitutive tests.
