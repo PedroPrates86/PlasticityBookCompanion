@@ -51,3 +51,19 @@ main{padding-top:17px}.layout>.panel,section{background:var(--surface);border-co
 :root[data-theme="dark"] .chart svg [fill="#e1e9ed"]{fill:#344650}
 :root[data-theme="dark"] .chart svg [stroke="#90a5b0"]{stroke:#99b0bc}
 :root[data-theme="dark"] .chart svg [fill="#90a5b0"]{fill:#99b0bc}
+
+
+/* v0.13 — editorial identity inspired by Elasticidade e Plasticidade.
+   The cover's proprietary Univers typeface is not distributed: Oswald (OFL) is a condensed alternative. */
+@font-face{font-family:Oswald;src:url("fonts/Oswald-400Regular.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Oswald;src:url("fonts/Oswald-700Bold.woff") format("woff");font-weight:700;font-display:swap}
+:root{--book-heading:Oswald,"Arial Narrow","Helvetica Neue",Arial,sans-serif;--bg:#edf1f2;--surface:#fff;--ink:#15212c;--muted:#4e626c;--line:#cbd6da;--field:#f4f7f8;--accent:#26566a;--blue:#24576d;--green:#16715e;--active:#e4edf1;--tab:#eef3f5;--book-orange:#b75a00;--book-vivid:#ee930e;--book-petrol:#244e61;--graph-text:#223944}
+:root[data-theme="dark"]{--bg:#111c23;--surface:#19282f;--ink:#f3f5f6;--muted:#b3c5cd;--line:#3a515c;--field:#22343d;--accent:#9dc9d9;--blue:#a8d4e4;--green:#82e0ba;--active:#2b4856;--tab:#192b34;--book-orange:#ffb646;--book-vivid:#ffb646;--book-petrol:#7fb7cb;--graph-bg:#19282f;--graph-text:#d4e3e9;--graph-grid:#3c515b}
+header h1,.book-header h1{font-family:var(--book-heading);font-weight:700;letter-spacing:-.012em}
+header h1 .lab-accent{color:var(--book-orange)}
+.book-header .chapter-kicker,.control-group summary{color:var(--book-orange)}
+header:not(.portal-header){border-bottom:3px solid var(--book-vivid)}
+.panel>h2,.book-panel>h2,.book-result>h2,.layout>div>section>h2{font-family:var(--book-heading);font-weight:400;letter-spacing:0}
+.book-panel,.layout>.panel{border-top-color:var(--book-vivid)}
+:root[data-theme="dark"] .chart svg [stroke="#226b91"]{stroke:#94c9e2}
+:root[data-theme="dark"] .chart svg [fill="#226b91"]{fill:#94c9e2}

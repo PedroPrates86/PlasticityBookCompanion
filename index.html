@@ -1,1 +1,98 @@
-<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Elasticidade e Plasticidade · Book Companion</title><script src="assets/theme.js?v=7"></script><link rel="stylesheet" href="assets/lab.css?v=6"><link rel="stylesheet" href="assets/companion.css?v=7"></head><body><header class="book-header"><nav class="masthead book-nav"><a href="https://github.com/PedroPrates86/PlasticityBookCompanion">Código-fonte ↗</a></nav><div class="chapter-kicker">Material complementar ao livro</div><h1>Elasticidade <span class="lab-accent">e Plasticidade</span></h1><p>Experiências interativas de mecânica dos materiais, da tração à estampagem.</p><p class="sub">José Valdemar Fernandes · Pedro Prates · Marta Oliveira (autores do livro)</p></header><main class="portal-shell"><h2>Escolher um capítulo</h2><div class="portal-grid"><article class="chapter-card" id="chapter01"><span class="chapter-kicker">Capítulo 1 · Comportamento elastoplástico em tração</span><h2>Tensile Test Lab</h2><p>Força, alongamento, curvas reais e convencionais, estrição e identificação.</p><a class="launch" href="chapter01/tensile-test/">Abrir laboratório →</a></article><article class="chapter-card" id="chapter02"><span class="chapter-kicker">Capítulo 2 · Tensor das tensões</span><h2>Stress Tensor Lab</h2><p>Tensores, direções principais, invariantes, planos arbitrários e círculos de Mohr.</p><a class="launch" href="chapter02/stress-tensor/">Abrir laboratório →</a></article><article class="chapter-card" id="chapter03"><span class="chapter-kicker">Capítulo 3 · Tensor das deformações</span><h2>Strain Tensor Lab</h2><p>Cinemática, deformação finita, rotação e comparação de medidas.</p><a class="launch" href="chapter03/strain-tensor/">Abrir laboratório →</a></article><article class="chapter-card" id="chapter04"><span class="chapter-kicker">Capítulo 4 · Elasticidade</span><h2>Elasticity Lab</h2><p>Rigidez, flexibilidade, anisotropia direcional e energia elástica.</p><a class="launch" href="chapter04/elasticity/">Abrir laboratório →</a></article><article class="chapter-card" id="chapter05"><span class="chapter-kicker">Capítulo 5 · Plasticidade</span><h2>Plasticity Labs</h2><p>Fundamentos, critérios, encruamento e identificação.</p><div class="card-links"><a id="fundamentos" href="chapter05/5.1-fundamentals/">5.1 · Fundamentos</a><a id="criterios" href="chapter05/5.2-yield-criteria/">5.2 · Critérios de plasticidade</a><a id="encruamento" href="chapter05/5.3-hardening/">5.3 · Encruamento</a><a id="equivalencia" href="https://pedroprates86.github.io/ConstitutiveEquivalenceLab/">5.4 · Equivalência ↗</a><a id="identificacao" href="chapter05/5.5-identification/">5.5 · Identificação</a><a id="ensaios" href="chapter05/5.5.3-virtual-testing/">5.5.3 · Ensaios virtuais</a></div></article><article class="chapter-card" id="chapter06"><span class="chapter-kicker">Capítulo 6 · Estampagem e modelos numéricos</span><h2>Sheet Forming Lab</h2><p>Elementos finitos, anisotropia na aba, retorno elástico e instabilidade.</p><a class="launch" href="chapter06/sheet-forming/">Abrir laboratório →</a></article></div><details class="portal-info" id="recursos"><summary>Sobre os recursos e validação</summary><p>Aplicações educacionais independentes, desenvolvidas com modelos analíticos e exemplos sintéticos. Não reproduzem os resultados industriais do livro. Consulte as hipóteses e limitações de cada experiência.</p><p><a href="https://github.com/PedroPrates86/PlasticityBookCompanion/blob/main/README.md">Documentação</a> · <a href="https://github.com/PedroPrates86/PlasticityBookCompanion/tree/main/validation">Testes</a> · <a href="https://github.com/PedroPrates86/PlasticityBookCompanion/tree/main/exercises">Exercícios</a></p></details></main><footer>Pedro Prates · Universidade de Aveiro · v0.7</footer></body></html>
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Laboratórios interativos de apoio ao livro Elasticidade e Plasticidade — Teoria e Prática (FCA, 2026).">
+  <title>Elasticidade e Plasticidade · Book Companion</title>
+  <script src="assets/theme.js?v=13"></script>
+  <link rel="stylesheet" href="assets/lab.css?v=13">
+  <link rel="stylesheet" href="assets/companion.css?v=13">
+</head>
+<body class="book-portal">
+<header class="portal-header">
+  <nav class="masthead book-nav" aria-label="Navegação principal">
+    <a class="portal-wordmark" href="./">Plasticity Book Companion</a>
+    <a class="portal-nav-link" href="#laboratorios">Laboratórios</a>
+    <a class="portal-nav-link" href="https://github.com/PedroPrates86/PlasticityBookCompanion">GitHub ↗</a>
+  </nav>
+  <div class="portal-hero">
+    <div class="hero-copy">
+      <p class="hero-eyebrow">Material complementar ao livro</p>
+      <h1>Elasticidade <span>e</span><br>Plasticidade</h1>
+      <p class="hero-subtitle">Teoria e Prática</p>
+      <p class="hero-author">José Valdemar Fernandes <span>/</span> Pedro Prates <span>/</span> Marta Oliveira</p>
+      <p class="hero-edition">FCA · 1.ª edição, outubro de 2026 · ISBN 978-972-722-955-0</p>
+      <p class="hero-description">Explore os conceitos do livro através de experiências interativas de mecânica dos materiais, da tração à estampagem.</p>
+      <div class="hero-actions">
+        <a class="hero-primary" href="#laboratorios">Explorar os laboratórios <span aria-hidden="true">↓</span></a>
+        <a class="hero-secondary" href="https://m.fca.pt/pt/catalogo/engenharias/engenharia/elasticidade-e-plasticidade/" target="_blank" rel="noopener noreferrer">Livro na FCA ↗</a>
+      </div>
+    </div>
+    <figure class="hero-cover">
+      <a href="https://m.fca.pt/pt/catalogo/engenharias/engenharia/elasticidade-e-plasticidade/" target="_blank" rel="noopener noreferrer" aria-label="Consultar o livro Elasticidade e Plasticidade na FCA">
+        <img src="assets/elasticidade-plasticidade-cover.jpg" width="696" height="1000" alt="Capa do livro Elasticidade e Plasticidade — Teoria e Prática">
+      </a>
+      <figcaption>Capa: José Manuel Reis · FCA, 2026</figcaption>
+    </figure>
+  </div>
+</header>
+<main class="portal-shell" id="laboratorios">
+  <div class="portal-section-title"><h2>Laboratórios por capítulo</h2><p>Escolha um tema para começar.</p></div>
+  <div class="portal-grid">
+    <article class="chapter-card" id="chapter01">
+      <span class="chapter-kicker">Capítulo 1</span>
+      <h2>Comportamento elastoplástico em tração</h2>
+      <p>Ensaio de tração virtual, curvas reais e convencionais e estrição.</p>
+      <a class="launch" href="chapter01/tensile-test/">Tensile Test Lab <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="chapter-card" id="chapter02">
+      <span class="chapter-kicker">Capítulo 2</span>
+      <h2>Tensor das tensões</h2>
+      <p>Cubo elementar, tensões principais, mudança de referencial e círculos de Mohr.</p>
+      <a class="launch" href="chapter02/stress-tensor/">Stress Tensor Lab <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="chapter-card" id="chapter03">
+      <span class="chapter-kicker">Capítulo 3</span>
+      <h2>Tensor das deformações</h2>
+      <p>Elemento deformado, deformações lineares e angulares, Cauchy e Green–Lagrange.</p>
+      <a class="launch" href="chapter03/strain-tensor/">Strain Tensor Lab <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="chapter-card" id="chapter04">
+      <span class="chapter-kicker">Capítulo 4</span>
+      <h2>Elasticidade</h2>
+      <p>Rigidez, flexibilidade, anisotropia direcional e energia elástica.</p>
+      <a class="launch" href="chapter04/elasticity/">Elasticity Lab <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="chapter-card plasticity-chapter" id="chapter05">
+      <span class="chapter-kicker">Capítulo 5</span>
+      <h2>Plasticidade</h2>
+      <div class="card-links">
+        <a id="fundamentos" href="chapter05/5.1-fundamentals/">5.1 · Fundamentos <span aria-hidden="true">→</span></a>
+        <a id="criterios" href="chapter05/5.2-yield-criteria/">5.2 · Critérios de plasticidade <span aria-hidden="true">→</span></a>
+        <a id="encruamento" href="chapter05/5.3-hardening/">5.3 · Encruamento <span aria-hidden="true">→</span></a>
+        <a id="equivalencia" href="https://pedroprates86.github.io/ConstitutiveEquivalenceLab/">5.4 · Equivalência <span aria-hidden="true">↗</span></a>
+        <a id="identificacao" href="chapter05/5.5-identification/">5.5 · Identificação <span aria-hidden="true">→</span></a>
+        <a id="ensaios" href="chapter05/5.5.3-virtual-testing/">5.5.3 · Ensaios virtuais <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="chapter-card" id="chapter06">
+      <span class="chapter-kicker">Capítulo 6</span>
+      <h2>Estampagem e modelos numéricos</h2>
+      <p>Elementos finitos, anisotropia na aba, retorno elástico e instabilidade.</p>
+      <a class="launch" href="chapter06/sheet-forming/">Sheet Forming Lab <span aria-hidden="true">→</span></a>
+    </article>
+  </div>
+  <details class="portal-info" id="recursos">
+    <summary>Sobre os recursos e validação</summary>
+    <p>Aplicações educacionais independentes, desenvolvidas com modelos analíticos e exemplos sintéticos. Consulte as hipóteses e limitações de cada experiência.</p>
+    <p><a href="https://github.com/PedroPrates86/PlasticityBookCompanion/blob/main/README.md">Documentação</a> · <a href="https://github.com/PedroPrates86/PlasticityBookCompanion/tree/main/validation">Testes</a> · <a href="https://github.com/PedroPrates86/PlasticityBookCompanion/tree/main/exercises">Exercícios</a></p>
+  </details>
+</main>
+<footer class="portal-footer">
+  <p>Aplicações desenvolvidas por <strong>Pedro Prates</strong> · Universidade de Aveiro</p>
+  <p>Livro: Fernandes, J. V., Prates, P. e Oliveira, M. (2026). <em>Elasticidade e Plasticidade — Teoria e Prática.</em> FCA. <a href="https://m.fca.pt/pt/catalogo/engenharias/engenharia/elasticidade-e-plasticidade/">Ficha editorial</a>.</p>
+  <p>Capa © FCA PACTOR Editores, Lda. · Design: José Manuel Reis · Imagem a partir de © Green Creator / Adobe Stock Photo. · v0.13</p>
+</footer>
+</body>
+</html>

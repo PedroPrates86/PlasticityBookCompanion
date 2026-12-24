@@ -7,3 +7,59 @@
 @media(max-width:950px){.portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){.portal-shell{padding:12px}.portal-grid{grid-template-columns:1fr}.chapter-card{padding:14px}.chapter-card p{min-height:0}.chapter-card h2{font-size:20px}}
 .book-workspace:has(.book-panel[hidden]){grid-template-columns:1fr}.book-result .book-figure+.matrix-grid{margin-top:12px}.matrix-block math{overflow:visible}.book-result .chart-head .chart-actions button{white-space:nowrap}.book-panel .toolbar{margin-bottom:10px}
+
+
+/* Book companion landing page: editorial, generous whitespace, direct chapter navigation. */
+.book-portal .portal-header{padding:0;border-bottom:5px solid var(--book-vivid);background:var(--surface);color:var(--ink)}
+.book-portal .masthead{max-width:1200px;margin:auto;padding:17px 30px;border-bottom:1px solid var(--line);gap:20px;align-items:center}
+.book-portal .masthead>a{margin:0;text-decoration:none}
+.book-portal .masthead .portal-wordmark{font-family:var(--book-heading);font-weight:700;font-size:21px;color:var(--ink);margin-right:auto;line-height:1.2}
+.portal-nav-link{font-size:13px;font-weight:600}
+.portal-hero{max-width:1200px;margin:0 auto;padding:36px 30px 38px;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(190px,.75fr);gap:clamp(28px,6vw,86px);align-items:center}
+.hero-copy{min-width:0}
+.book-portal .hero-eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--book-orange);margin:0 0 15px}
+.book-portal .portal-hero h1{font-family:var(--book-heading);font-size:clamp(47px,7vw,87px);font-weight:700;line-height:1.04;letter-spacing:-.025em;text-transform:uppercase;margin:0;color:var(--ink)}
+.portal-hero h1 span{font-size:.68em}
+.book-portal .hero-subtitle{font-family:var(--book-heading);font-size:clamp(28px,3.8vw,42px);line-height:1.15;color:var(--book-orange);margin:11px 0 25px}
+.book-portal .hero-author{font-family:var(--book-heading);font-size:clamp(17px,2.1vw,22px);color:var(--ink);font-weight:400;margin:0;line-height:1.45}
+.hero-author span{color:var(--book-orange);padding:0 .14em}
+.book-portal .hero-edition{font-size:12px;color:var(--muted);margin:8px 0 19px}
+.book-portal .hero-description{font-size:15px;line-height:1.65;max-width:57ch;margin:0 0 23px;color:var(--muted)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-actions a{font-size:14px;font-weight:650;text-decoration:none;padding:11px 17px;border-radius:4px;display:inline-flex;align-items:center;gap:12px;line-height:1.5}
+.hero-actions .hero-primary{color:#fff;background:#244e61;border:1px solid #244e61}
+.hero-actions .hero-primary:hover{background:#193a49}
+.hero-actions .hero-secondary{color:var(--blue);border:1px solid var(--line);background:var(--field)}
+.hero-actions .hero-secondary:hover{border-color:var(--accent)}
+.hero-cover{margin:0;justify-self:center;width:min(100%,264px);min-width:0;text-align:center}
+.hero-cover a{display:block;box-shadow:0 13px 28px #081e2838;border:1px solid #bdcbd0;border-radius:1px;overflow:hidden;background:#fff}
+.hero-cover a:hover{outline:2px solid var(--book-vivid);outline-offset:3px}
+.hero-cover img{display:block;width:100%;height:auto;aspect-ratio:696/1000;object-fit:contain}
+.hero-cover figcaption{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.4}
+.book-portal .portal-shell{max-width:1200px;padding:31px 30px 26px;scroll-margin-top:12px}
+.portal-section-title{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.portal-section-title h2{font-family:var(--book-heading);font-weight:400;font-size:32px;margin:0;letter-spacing:0}
+.portal-section-title p{color:var(--muted);font-size:13px;margin:0}
+.book-portal .portal-grid{gap:15px}
+.book-portal .chapter-card{border:1px solid var(--line);border-top:3px solid var(--book-petrol);border-radius:3px;padding:19px;gap:9px}
+.book-portal .chapter-card:hover{background:var(--surface);border-color:var(--book-vivid)}
+.book-portal .chapter-card .chapter-kicker{font-family:var(--book-heading);font-weight:400;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--book-orange)}
+.book-portal .chapter-card h2{font-family:var(--book-heading);font-weight:400;font-size:24px;line-height:1.18;letter-spacing:0}
+.book-portal .chapter-card p{font-size:13px;line-height:1.6;min-height:0;margin:0 0 7px}
+.book-portal .chapter-card .launch,.book-portal .card-links a{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--blue);font-size:13px;font-weight:650;padding:9px 0 0;border-top:1px solid var(--line)}
+.book-portal .chapter-card .launch:hover,.book-portal .card-links a:hover{color:var(--book-orange);text-decoration:underline}
+.book-portal .card-links{gap:0;grid-template-columns:1fr}
+.book-portal .card-links a{padding:7px 0;font-size:12.5px}
+.portal-footer{max-width:1140px;padding:20px 0 28px;margin:auto;font-size:12px}
+.portal-footer p{margin:4px 0}
+.portal-footer p:last-child{font-size:11px}
+@media(max-width:1250px){.portal-footer{margin:0 30px}}
+@media(max-width:760px){.book-portal .masthead{padding:12px 18px;gap:11px}.book-portal .masthead .portal-wordmark{font-size:18px}.book-portal .masthead .portal-nav-link{font-size:12px}.portal-hero{padding:26px 18px;gap:20px;grid-template-columns:minmax(0,1fr) minmax(130px,.55fr)}.book-portal .portal-hero h1{font-size:clamp(35px,6vw,54px)}.book-portal .hero-subtitle{margin-bottom:16px}.book-portal .hero-author{font-size:17px}.hero-actions a{font-size:12px;padding:9px 12px}.book-portal .portal-shell{padding:24px 18px}.portal-footer{margin:0 18px}.portal-section-title h2{font-size:27px}}
+@media(max-width:500px){
+ .book-portal .masthead .portal-wordmark{flex:1 1 100%;margin-right:0}
+ .portal-hero{grid-template-columns:minmax(0,1fr);padding-top:23px}
+ .book-portal .portal-hero h1{font-size:clamp(42px,11vw,61px)}
+ .hero-cover{width:min(52vw,210px);justify-self:start}
+ .hero-cover figcaption{text-align:left}
+ .book-portal .portal-grid{grid-template-columns:1fr}.book-portal .portal-section-title{gap:2px}
+}

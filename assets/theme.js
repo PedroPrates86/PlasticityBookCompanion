@@ -4,7 +4,7 @@
 const root=document.documentElement;
 function get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-root.dataset.theme=get("plasticity-book-theme","dark")==="light"?"light":"dark";
+root.dataset.theme=get("plasticity-book-theme","light")==="light"?"light":"dark";
 root.dataset.exportTheme=get("plasticity-export-theme","light")==="dark"?"dark":"light";
 document.addEventListener("DOMContentLoaded",()=>{
  const nav=document.querySelector(".lab-nav,.masthead");if(!nav)return;

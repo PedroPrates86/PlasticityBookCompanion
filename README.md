@@ -1,8 +1,14 @@
 # Plasticity Book Companion
 
-Interactive educational companion to **Chapter 5 — Plasticity** (*Plasticidade*). Maintainer: Pedro Prates, University of Aveiro, Portugal.
+Interactive educational companion to **Elasticidade e Plasticidade — Teoria e Prática**, Chapters 1–6. Maintainer: Pedro Prates, University of Aveiro, Portugal.
 
-[Launch the companion](https://pedroprates86.github.io/PlasticityBookCompanion/) · Version 0.7
+Fernandes, José Valdemar; Prates, Pedro; Oliveira, Marta (2026). *Elasticidade e Plasticidade — Teoria e Prática*. FCA, 1st edition, October 2026. ISBN 978-972-722-955-0. [Publisher’s catalogue](https://m.fca.pt/pt/catalogo/engenharias/engenharia/elasticidade-e-plasticidade/).
+
+[![Book cover](assets/elasticidade-plasticidade-cover.jpg)](https://m.fca.pt/pt/catalogo/engenharias/engenharia/elasticidade-e-plasticidade/)
+
+Cover © FCA PACTOR Editores, Lda.; design José Manuel Reis; image based on © Green Creator / Adobe Stock Photo. The cover is not part of the MIT-licensed source code. The Oswald font is distributed under its separate [SIL Open Font License](assets/fonts/Oswald-OFL.txt).
+
+[Launch the companion](https://pedroprates86.github.io/PlasticityBookCompanion/) · Version 0.13
 
 ## Chapter map
 
@@ -75,3 +81,8 @@ The Stress Tensor Lab now offers three simultaneous controls (one per axis in th
 The Strain Tensor Lab adopts the notation of sections 3.1–3.5: three directional logarithmic strains εxx, εyy, εzz and three engineering angular strains γxy, γxz, γyz (tangent of the change in angle). The element geometry is reconstructed from the six edge lengths/angles via a positive-definite Gram matrix, with an explicit alert for incompatible angular combinations. The geometric representation of section 3.2 is distinguished from the infinitesimal Cauchy strain εij and finite Green–Lagrange strain Eij (both denoted D in the book). The comparison tab follows Figs. 3.8 and 3.10 and the initial/current element overlays are retained. The rigid-body orientation is chosen for visualization, not determined by the six geometric inputs.
 
 Optional dimension lines annotate the current edge length ratios directly on the element. The companion table shows conventional relative elongation Δl/l₀ alongside the logarithmic measure. In orthogonal views an edge pointing out of the screen is not dimensioned.
+
+
+## v0.13 — Book identity
+
+Book cover and bibliographic reference, editorial-style condensed headings (Oswald, OFL), white, petroleum blue and orange palette, responsive chapter portal and consistent internal laboratory styling. The independent section 5.4 application is unchanged.
