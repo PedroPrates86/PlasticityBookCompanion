@@ -52,3 +52,7 @@ Run `node validation/foundations.test.js` for foundational checks, in addition t
 
 ### Stress Tensor Lab — v0.8
 Interactive orthographic 3D stress element: component and resultant arrows, visible/opposite faces, fixed or automatic stress scale, freely rotating camera and keyboard controls, principal and rotated coordinate frames, and an arbitrary centre plane clipped to the cube with normal/tangential traction decomposition. Book notation: [T], T_n, σ and τ. Arrow lengths are schematic and scaled in MPa; camera motion is not a physical loading history. Numerical checks: `node validation/stress3d.test.js`.
+
+
+### Labs 1–3 — v0.9
+The virtual tensile test is displacement-controlled and supports direct grip dragging, playback, live diagrams and data export. The post-maximum-force branch uses an explicitly approximate two-zone model (25% initial gauge length continues plastically; outer zone unloads elastically under equal force). No measured data or fracture criterion. Chapter 1 symbols follow the text: F, Δl, l₀, A₀, σ_C, e, σ, ε, εᵖ. Chapter 2 adds orthographic views and intuitive direction/elevation controls for plane normals, fixed/moving rotation conventions, and R with new basis vectors as rows per Eq. (2.19). Chapter 3 overlays an undeformed and deformed cube or displays them side by side, with interpolated homogeneous kinematics and live tensors. Numerical checks: `node validation/interactive-labs.test.js`.

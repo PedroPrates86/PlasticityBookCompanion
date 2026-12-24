@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id), v=id=>+$(id).value, val=id=>$(id).value
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* Scientific notation for HTML labels and SVG axis/legend text.
    Native select options remain plain text for reliable cross-browser rendering. */
-const scientificPattern=/(?:[στεXCFGHLMNρJYt]([xyz′]{1,5}|[0-9]{1,2}|[₀₁₂₃₄₅₆₇₈₉ᵢⱼₓᵧ]+)([ᵖ²³])?)|[στεαγβλνΦθρσπτ](?:[ᵖ²³])?|[WdpY][ᵖ²³]|(?:\b[KFEGHLMNCQabrnpY]\b)|[²³ᵖ]/gu;
+const scientificPattern=/(?:[στεXACFGHLMNρJYtle]([xyz′]{1,5}|C|[0-9]{1,2}|[₀₁₂₃₄₅₆₇₈₉ᵢⱼₓᵧ]+)([ᵖ²³])?)|[στεαγβλνΦθρσπτ](?:[ᵖ²³])?|[WdpY][ᵖ²³]|(?:\b[KFEGHLMNCQabernplY]\b)|[²³ᵖ]/gu;
 const unicodeSub={"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9","ᵢ":"i","ⱼ":"j","ₓ":"x","ᵧ":"y"};
 const unicodeSup={"ᵖ":"p","²":"2","³":"3"};
 function scientific(value,svg=false){let s=String(value),out="",pos=0;for(let m of s.matchAll(scientificPattern)){out+=esc(s.slice(pos,m.index));let token=m[0],base=token[0],sub=m[1]||"",power=m[2]||(!sub&&unicodeSup[token.at(-1)]?token.at(-1):"");sub=[...sub].map(c=>unicodeSub[c]||c).join("");let sup=unicodeSup[power]||"";

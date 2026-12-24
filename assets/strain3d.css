@@ -1,0 +1,12 @@
+.strain-visual{border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--graph-bg);margin:10px 0}
+.strain-figure-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:end;background:var(--field);border-bottom:1px solid var(--line);padding:10px}
+.strain-figure-bar label{display:grid;gap:3px;color:var(--muted);font-size:11px}
+.strain-figure-bar button,.strain-figure-bar select{width:auto;min-height:32px;margin:0;padding:5px 9px;border-radius:4px;background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:12px}
+.strain-canvas{display:block;width:100%;height:clamp(290px,36vw,385px);border:0;background:var(--graph-bg);cursor:grab;touch-action:none}.strain-canvas:active{cursor:grabbing}
+.strain-key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;padding:8px 12px;border-top:1px solid var(--line)}
+.strain-key span:before{content:'';display:inline-block;width:18px;border-top:2px solid currentColor;vertical-align:middle;margin-right:6px}.strain-key .initial-key:before{border-top-style:dashed}
+.initial-key{color:var(--muted)}.deformed-key{color:var(--accent)}.strain-fraction{display:block;padding:9px 12px;font-size:12px;color:var(--ink)}.strain-fraction output{float:right;color:var(--accent)}.strain-fraction input{display:block;width:100%;accent-color:var(--accent);margin-top:5px}
+.strain-visual .book-note{margin:0;padding:0 12px 10px}.strain-visual .axis-key{color:var(--ink)}
+.strain-two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:start}.strain-two .matrix-grid{grid-template-columns:1fr}
+body[data-companion=strain] .matrix-block math{font-family:"Times New Roman",serif}
+@media(max-width:1050px){.strain-two{grid-template-columns:1fr}}@media(max-width:720px){.strain-canvas{height:310px}}
