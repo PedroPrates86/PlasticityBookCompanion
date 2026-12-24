@@ -20,7 +20,7 @@ function markup(){return '<div class="tensile-controls"><div class="rig-actions"
 function machine(c,z,path,p){
  let w=c.clientWidth,h=c.clientHeight,dp=Math.min(2,window.devicePixelRatio||1);if(c.width!==Math.round(w*dp)||c.height!==Math.round(h*dp)){c.width=Math.round(w*dp);c.height=Math.round(h*dp)}let g=c.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,w,h);
  const dark=document.documentElement.dataset.theme==='dark',ink=dark?'#dce7e6':'#22373b',mute=dark?'#9aafb0':'#526b6e',steel=dark?'#577176':'#b4c6ca',accent=dark?'#72ddcf':'#087e76',orange=dark?'#f4b65e':'#ac6917',x=w*.51;
- const base=h-42,lower=base-50,initialTop=lower-(h*.34),travel=(h*.25)*(z.dl/Math.max(path.end,1e-10)),upper=initialTop-travel,gap=lower-upper,clampH=30,gaugeY0=upper+30,gaugeY1=lower-30;let useful=Math.max(12,gaugeY1-gaugeY0),halfW=Math.min(23,w*.065)*Math.sqrt(p.A0/30),outer=halfW*Math.sqrt(z.outerA/p.A0),neck=halfW*Math.sqrt(z.A/p.A0);
+ const base=h-42,lower=base-50,initialTop=lower-(h*.34),travel=(h*.25)*(z.dl/Math.max(path.end,1e-10)),upper=initialTop-travel,gap=lower-upper,clampH=30,gaugeY0=upper+30,gaugeY1=lower-30;let useful=Math.max(12,gaugeY1-gaugeY0),halfW=Math.min(27,w*.075,Math.min(23,w*.065)*Math.sqrt(p.A0/30)),outer=halfW*Math.sqrt(z.outerA/p.A0),neck=halfW*Math.sqrt(z.A/p.A0);
  function rect(a,b,ww,hh,fill,stroke){g.fillStyle=fill;g.fillRect(a,b,ww,hh);if(stroke){g.strokeStyle=stroke;g.strokeRect(a,b,ww,hh)}}
  function line(a,b,cc,width=1,dash=[]){g.strokeStyle=cc;g.lineWidth=width;g.setLineDash(dash);g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();g.setLineDash([])}
  function txt(t,a,b,color=ink,math=false){g.fillStyle=color;g.font=math?'italic 16px "Times New Roman",serif':'12px system-ui';g.fillText(t,a,b)}
@@ -44,12 +44,12 @@ function machine(c,z,path,p){
 function mount(container,kind,p,onData){
  if(dispose)dispose();let el=typeof container==='string'?document.querySelector(container):container;if(!el)return;
  const path=buildPath(kind,p),rows=path.rows,c=el.querySelector('#rig-canvas'),slider=el.querySelector('#rig-travel'),mm=el.querySelector('#rig-mm'),play=el.querySelector('#rig-play'),end=path.end;let dl=clamp(progress,0,1)*end,playing=false,frame=0,last=0,drag=null,geo=null;
- slider.max=end;slider.step=Math.max(.0001,end/5000);mm.max=end;
+ slider.max=end;slider.disabled=end<=0;mm.disabled=end<=0;play.disabled=end<=0;slider.step=Math.max(.0001,end/5000);mm.max=end;
  const maxForce=Math.max(...rows.map(x=>x.F))/1000,maxStrain=Math.max(...rows.map(x=>Math.max(x.eng,x.neck?0:x.e))),maxStress=Math.max(...rows.map(x=>Math.max(x.nom,x.neck?0:x.s)));
  function paint(){
   const z=sample(rows,dl),trace=rows.filter(x=>x.dl<dl);trace.push(z);let pre=trace.filter(x=>!x.neck),phase=z.neck?'Estrição (modelo aproximado)':z.p>1e-9?'Deformação plástica homogénea':dl>1e-9?'Deformação elástica':'Início do ensaio';
   if(dl>=end-1e-8)phase+=' · fim do percurso';
-  slider.value=dl;mm.value=dl.toFixed(3);el.querySelector('#rig-dl').textContent=dl.toFixed(3);el.querySelector('#rig-status').textContent=phase;play.textContent=playing?'Ⅱ Pausar':dl>=end-1e-8?'▶ Repetir':'▶ Iniciar';el.querySelector('#rig-peak').disabled=!path.interior;el.querySelector('#rig-yield').disabled=kind==='Hollomon';
+  slider.value=dl;mm.value=dl.toFixed(3);el.querySelector('#rig-dl').textContent=dl.toFixed(3);el.querySelector('#rig-status').textContent=phase;play.textContent=playing?'Ⅱ Pausar':dl>=end-1e-8?'▶ Repetir':'▶ Iniciar';el.querySelector('#rig-peak').disabled=!path.interior;el.querySelector('#rig-yield').disabled=path.yieldDL<=0;
   geo=machine(c,z,path,p);
   U.metric('stats',[['F [kN]',(z.F/1000).toFixed(2)],['σC [MPa]',z.nom.toFixed(1)],['σ [MPa]'+(z.neck?' (local, aprox.)':''),z.s.toFixed(1)],['e',z.eng.toFixed(4)]]);
   const blue='#226b91',orange='#bc7926',red='#c54f51';

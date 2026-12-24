@@ -56,3 +56,12 @@ Interactive orthographic 3D stress element: component and resultant arrows, visi
 
 ### Labs 1–3 — v0.9
 The virtual tensile test is displacement-controlled and supports direct grip dragging, playback, live diagrams and data export. The post-maximum-force branch uses an explicitly approximate two-zone model (25% initial gauge length continues plastically; outer zone unloads elastically under equal force). No measured data or fracture criterion. Chapter 1 symbols follow the text: F, Δl, l₀, A₀, σ_C, e, σ, ε, εᵖ. Chapter 2 adds orthographic views and intuitive direction/elevation controls for plane normals, fixed/moving rotation conventions, and R with new basis vectors as rows per Eq. (2.19). Chapter 3 overlays an undeformed and deformed cube or displays them side by side, with interpolated homogeneous kinematics and live tensors. Numerical checks: `node validation/interactive-labs.test.js`.
+
+## v0.10 — Tensile ranges and incremental reference-frame rotations
+
+- Expanded tensile controls from zero up to broader exploratory limits, with explicit guards for zero modulus/area/length and for excessive elastic strain in the linear-elastic approximation.
+- Chapter 1 replaces the redundant synthetic fit with engineering-to-true stress conversion and its error before/after necking; parameter identification remains in Chapter 5.5.
+- Chapter 2 now previews and commits successive rotations about an explicitly selected fixed or current moving axis, with a dashed axis indicator. If Q contains the current axes in its columns, the update is Qnew = D Q for a fixed-axis rotation and Qnew = Q D for a moving-axis rotation. The book's coordinate transformation is R = Qnewᵀ.
+- Added tests for actual axis preservation, including a 90° + 90° intrinsic rotation example, and tensile endpoint/zero-stress cases.
+
+Run `node validation/interactive-labs.test.js`, `node validation/stress3d.test.js`, and `node validation/foundations.test.js`.
