@@ -4,7 +4,7 @@
 "use strict";
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), sub=(a,b)=>a.map((x,i)=>x-b[i]), cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], norm=a=>Math.hypot(...a), unit=a=>a.map(x=>x/(norm(a)||1));
 const zero=()=>[0,0,0], lerp=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
-function build(evaluate,ids,n=120,m=64){
+function build(evaluate,ids,n=160,m=80){
  if(new Set(ids).size!==3)return {vertices:[],faces:[],lines:[],bound:1,invalid:true};
  const hydro=ids.every(i=>i<3), h=unit([1,1,1]), e=unit([1,-1,0]), f=cross(h,e), vertices=[],faces=[],lines=[];
  let clipped=false,max=0;
@@ -39,30 +39,38 @@ function renderer(canvas,{names,getIds,getMode,getMesh}){
   const mesh=getMesh(),ids=getIds(),mode=getMode(),dark=theme==="dark",bg=dark?"#121b20":"#f7fafb",ink=dark?"#dce8ed":"#2d4652",grid=dark?"#33434b":"#dce5e9",axis=dark?"#839aa5":"#81959e";
   ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
   if(!mesh||!mesh.faces.length){ctx.font="17px system-ui";ctx.fillStyle=ink;ctx.textAlign="center";ctx.fillText("Selecione três coordenadas distintas e parâmetros admissíveis.",W/2,H/2);ctx.textAlign="start";return}
-  const b=mesh.bound, k=H/(3.1*b)*zoom, cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const b=mesh.bound, cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
   const rotate=([x,y,z])=>[cy*x-sy*y,cp*z-sp*(sy*x+cy*y),sp*z+cp*(sy*x+cy*y)];
+  // Fit to the projected surface and axes, preserving equal coordinate scales.
+  const extent=[b*.75,b*.75];for(const p of mesh.vertices){if(!p)continue;const q=rotate(p);extent[0]=Math.max(extent[0],Math.abs(q[0]));extent[1]=Math.max(extent[1],Math.abs(q[1]))}
+  for(let i=0;i<3;i++){let p=zero();p[i]=b;let q=rotate(p);extent[0]=Math.max(extent[0],Math.abs(q[0]));extent[1]=Math.max(extent[1],Math.abs(q[1]))}
+  const k=Math.min(H/(2.18*b),(H-96)/(2*extent[1]),(W-144)/(2*extent[0]))*zoom;
   const proj=p=>{let [x,y,z]=rotate(p);return [W/2+x*k,H/2-y*k,z]};
   const vs=mesh.vertices.map(p=>p&&proj(p));
   function line(a,b,col,w=1,dash=[]){ctx.beginPath();ctx.setLineDash(dash);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([])}
   // Quiet floor grid provides a spatial reference without hiding the surface.
-  for(let i=0;i<=8;i++){let t=b*(i/4-1);line(proj([-b,t,-b]),proj([b,t,-b]),grid,.8);line(proj([t,-b,-b]),proj([t,b,-b]),grid,.8)}
+  for(let i=0;i<=8;i++){let r=.82*b,t=r*(i/4-1);line(proj([-r,t,-r]),proj([r,t,-r]),grid,.8);line(proj([t,-r,-r]),proj([t,r,-r]),grid,.8)}
   const tips=[];
-  for(let i=0;i<3;i++){let a=zero(),z=zero();a[i]=-b;z[i]=b;let A=proj(a),B=proj(z);line(A,B,axis,1.3,[5,4]);tips.push({B,A,i})}
-  const light=unit([-.38,.66,.84]), view=[0,0,1], palette=dark?[77,200,189]:[19,144,157], outline=dark?"rgba(230,255,255,.25)":"rgba(17,61,72,.25)";
+  for(let i=0;i<3;i++){let a=zero(),z=zero();a[i]=-b;z[i]=b;let A=proj(a),B=proj(z);line(A,B,axis,1.3,[5,4]);tips.push({B,A,i});
+   const dx=B[0]-A[0],dy=B[1]-A[1],ll=Math.hypot(dx,dy);if(ll<10)continue;
+   const step=b>4?2:b>2?1:.5;ctx.fillStyle=ink;ctx.font="12px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
+   for(let t=step;t<b*.93;t+=step)for(let sign of [-1,1]){let p=zero();p[i]=sign*t;const u=proj(p),a=[-dy/ll,dx/ll];line([u[0]-3*a[0],u[1]-3*a[1]],[u[0]+3*a[0],u[1]+3*a[1]],axis,.9);ctx.fillText(String(sign*t).replace("-","−"),u[0]+13*a[0],u[1]+13*a[1])}
+  }
+  const light=unit([-.50,.70,.85]), view=[0,0,1], palette=dark?[77,200,189]:[19,144,157], outline=dark?"rgba(230,255,255,.25)":"rgba(17,61,72,.25)";
   let faces=mesh.faces.map(f=>({f,z:rotate(f.c)[2],n:rotate(f.normal)})).sort((a,b)=>a.z-b.z);
   for(let {f,n} of faces){
    const points=f.q.map(i=>vs[i]);if(mode!=="wire"&&n[2]<-.015&&!mesh.hydro)continue;
    if(mode==="wire"&&n[2]<0)continue;
-   const shade=.42+.55*Math.max(0,dot(n,light)),spec=.28*Math.pow(Math.max(0,dot(n,unit(lerp(light,view,.5)))),20);
+   const shade=.30+.68*Math.max(0,dot(n,light)),spec=.38*Math.pow(Math.max(0,dot(n,unit(lerp(light,view,.5)))),20);
    const color="rgb("+palette.map(x=>Math.round(x*shade+(255-x)*spec+10)).join(",")+")";
    ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(let p of points.slice(1))ctx.lineTo(p[0],p[1]);ctx.closePath();
    if(mode!=="wire"){ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=color;ctx.lineWidth=.75;ctx.stroke()}
    if(mode!=="solid"){
     const j=Math.floor(f.q[0]/mesh.n),i=f.q[0]%mesh.n;
-    if(j%8===0)line(points[0],points[1],outline,.85);
-    if((j+1)%8===0)line(points[2],points[3],outline,.85);
-    if(i%10===0)line(points[0],points[3],outline,.85);
-    if((i+1)%10===0)line(points[1],points[2],outline,.85);
+    if(j%10===0)line(points[0],points[1],outline,.85);
+    if((j+1)%10===0)line(points[2],points[3],outline,.85);
+    if(i%16===0)line(points[0],points[3],outline,.85);
+    if((i+1)%16===0)line(points[1],points[2],outline,.85);
    }
   }
   ctx.textAlign="center";ctx.textBaseline="middle";
