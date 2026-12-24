@@ -10,6 +10,13 @@ function normalFromAngles(direction,elevation){const a=direction*Math.PI/180,b=e
 function axisRotation(axis,angle){let c=Math.cos(angle),s=Math.sin(angle);if(axis==='x')return [[1,0,0],[0,c,-s],[0,s,c]];if(axis==='y')return [[c,0,s],[0,1,0],[-s,0,c]];if(axis==='z')return F.Rz(angle);throw Error('Eixo inválido')}
 function incrementRotation(Q,axis,angle,mode='fixed'){const D=axisRotation(axis,angle);return mode==='moving'?F.mul(Q,D):F.mul(D,Q)}
 function axisDirection(Q,axis,mode='fixed'){const e=basis[axes.indexOf(axis)];return mode==='moving'?F.mv(Q,e):e.slice()}
+// A slider changes the orientation by its delta about the selected current axis.
+function advanceRotationControls(state,values,mode){
+ if(mode!==state.mode)return {...state,mode,values:[0,0,0],axis:null};
+ let Q=state.Q,axis=state.axis;
+ for(let i=0;i<3;i++){let d=values[i]-state.values[i];if(d){axis=axes[i];Q=incrementRotation(Q,axis,d*Math.PI/180,mode)}}
+ return {Q,mode,values:values.slice(),axis};
+}
 function rotationMatrix(x,y,z,mode='fixed'){return ['x','y','z'].reduce((Q,axis,i)=>incrementRotation(Q,axis,[x,y,z][i],mode),F.I(3))}
 
 
@@ -70,7 +77,7 @@ function mount(container,A,opt={}){
  canvas.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;e.preventDefault();settings.spin=false;if(e.key==='Home')defaultCamera();else settings.view='free';if(e.key==='ArrowLeft')settings.yaw-=.13;if(e.key==='ArrowRight')settings.yaw+=.13;if(e.key==='ArrowUp')settings.pitch=Math.min(1.45,settings.pitch+.13);if(e.key==='ArrowDown')settings.pitch=Math.max(-1.45,settings.pitch-.13);sync();paint()});
  observer=new ResizeObserver(()=>{if(el.isConnected)paint();else observer.disconnect()});observer.observe(canvas);dispose=()=>{running=false;cancelAnimationFrame(frameId);observer.disconnect()};sync();paint();start();
  }
- root.Stress3D={markup,mount,planePolygon,rightHanded,faceTractions,normalFromAngles,rotationMatrix,incrementRotation,axisDirection,cameraViews};
+ root.Stress3D={markup,mount,planePolygon,rightHanded,faceTractions,normalFromAngles,rotationMatrix,incrementRotation,axisDirection,advanceRotationControls,cameraViews};
  if(typeof module!=='undefined')module.exports=root.Stress3D;
 })(globalThis);
 

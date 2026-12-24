@@ -65,3 +65,7 @@ The virtual tensile test is displacement-controlled and supports direct grip dra
 - Added tests for actual axis preservation, including a 90° + 90° intrinsic rotation example, and tensile endpoint/zero-stress cases.
 
 Run `node validation/interactive-labs.test.js`, `node validation/stress3d.test.js`, and `node validation/foundations.test.js`.
+
+## v0.11 — Three live rotation sliders
+
+The Stress Tensor Lab now offers three simultaneous controls (one per axis in the selected frame). Each slider movement updates the current orientation by its angular increment, about the fixed or instantaneous moving axis. The slider readings are not absolute Euler angles; the interaction history determines the orientation. Changing frame or centering the sliders preserves the current orientation. Reset orientation restores the original coordinate frame.

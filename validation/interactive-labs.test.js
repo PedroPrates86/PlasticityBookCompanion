@@ -33,3 +33,15 @@ for(let kind of ['Swift','Ludwik','Voce','Hollomon'])for(let end of [0,.001,2]){
 }
 for(let kind of ['Swift','Ludwik','Voce','Hollomon']){let path=T.buildPath(kind,{...p,K:0,Y0:0,Q:0,n:0,e0:0,b:0,end:2});assert.ok(!path.interior);assert.ok(path.rows.every(z=>z.F===0&&Number.isFinite(z.dl)))}
 console.log('PASS: incremental moving and fixed axes, 90° counterexample, tensile zero and extended endpoints.');
+// Three-slider event sequences: a change is an increment, not a reconstruction from Euler angles.
+for(let mode of ['fixed','moving']){
+ let st={Q:F.I(3),mode,values:[0,0,0],axis:null};
+ st=S.advanceRotationControls(st,[90,0,0],mode);st=S.advanceRotationControls(st,[90,90,0],mode);
+ let before=st.Q,axis=S.axisDirection(before,'x',mode);
+ st=S.advanceRotationControls(st,[83,90,0],mode);
+ let delta=F.mul(st.Q,F.T(before));F.mv(delta,axis).forEach((v,i)=>near(v,axis[i]));
+ const expected=S.incrementRotation(before,'x',-7*Math.PI/180,mode);st.Q.flat().forEach((v,i)=>near(v,expected.flat()[i]));
+ let unchanged=S.advanceRotationControls(st,[83,90,0],mode);unchanged.Q.flat().forEach((v,i)=>near(v,st.Q.flat()[i]));
+ let switched=S.advanceRotationControls(st,[83,90,0],mode==='fixed'?'moving':'fixed');assert.deepEqual(switched.values,[0,0,0]);switched.Q.flat().forEach((v,i)=>near(v,st.Q.flat()[i]));
+}
+console.log('PASS: three sliders update the current axis, mode switch preserves orientation.');
