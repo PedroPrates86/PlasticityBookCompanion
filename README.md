@@ -1,28 +1,38 @@
 # Plasticity Book Companion
 
-Interactive educational companion to **Chapter 5 — Plasticity** (Portuguese: *Plasticidade*).
+Interactive educational companion to **Chapter 5 — Plasticity** (*Plasticidade*). Maintainer: Pedro Prates, University of Aveiro, Portugal.
 
-[Launch the companion](https://pedroprates86.github.io/PlasticityBookCompanion/)
+[Launch the companion](https://pedroprates86.github.io/PlasticityBookCompanion/) · Version 0.2
 
 ## Chapter map
 
-| Section | Digital resource | Status |
+| Section | Digital resource | Contents |
 | --- | --- | --- |
-| 5.1 Fundamental concepts | Normality and stress space explorer | Initial interactive module |
-| 5.2 Yield criteria | Tresca, von Mises and Hill48 comparison | Initial interactive module |
-| 5.3 Hardening | Isotropic yield-surface expansion | Initial interactive module |
+| 5.1 | [Plasticity Fundamentals Lab](https://pedroprates86.github.io/PlasticityBookCompanion/chapter05/5.1-fundamentals/) | 3D stress tensor, principal values, invariants, associated/non-associated flow, incremental work and sampled monotonicity |
+| 5.2 | [Yield Criteria Lab](https://pedroprates86.github.io/PlasticityBookCompanion/chapter05/5.2-yield-criteria/) | Tresca, von Mises, Hosford, Drucker, Hill48, Drucker+L, isotropic CPB and orthotropic CPB06; section plots, 3D wireframe, directional stresses and r; sampled admissibility diagnostics |
+| 5.3 | [Hardening Lab](https://pedroprates86.github.io/PlasticityBookCompanion/chapter05/5.3-hardening/) | 3D small-strain J2 point update; uniaxial strain loading with zero lateral stresses solved incrementally, imposed multiaxial strain paths; isotropic laws (perfect, linear, Swift, Ludwik, Voce, Voce+linear), Prager and Armstrong–Frederick |
 | 5.4 Standardization and equivalence | [ConstitutiveEquivalenceLab](https://pedroprates86.github.io/ConstitutiveEquivalenceLab/) | Independent existing application |
-| 5.5.1–5.5.2 Parameter identification | Synthetic Swift material calibration | Initial interactive module |
-| 5.5.3 Classical material tests | Off-axis tensile test and axis rotation | Initial interactive module; shear and bulge tests planned |
+| 5.5.1–5.5.2 | [Material Identification Lab](https://pedroprates86.github.io/PlasticityBookCompanion/chapter05/5.5-identification/) | Synthetic data with deterministic noise, Hill48 identification by LM or damped-step Gauss–Newton, Swift fitting, Jacobian and singular-value diagnostics |
+| 5.5.3 | [Virtual Testing Lab](https://pedroprates86.github.io/PlasticityBookCompanion/chapter05/5.5.3-virtual-testing/) | Off-axis tension with axis rotation; simple shear with three boundary conditions; hydraulic bulge membrane analysis, synthetic hardening-curve reconstruction |
 
-The companion is organized by the chapter rather than by individual software projects. Each module has a stable section anchor suitable for links or QR codes in the book. The standalone HTML runs locally without installation or external dependencies.
+## Organization
+
+The page maintains stable section anchors for book links and QR codes. Each new laboratory has a separate HTML page, uses `assets/constitutive.js` for physics and `assets/ui.js` for controls and charts. No external libraries or server-side computation. Download the whole repository to run locally (assets are shared). Section 5.4 and its external repository were not modified in this revision.
+
+## Numerical validation
+
+Run:
+```sh
+node validation/constitutive.test.js
+```
+Checks are included for tensor transformations, invariant eigenvalues, isotropic limit criteria, Euler identity, off-axis tensile rotation, shear constraints, membrane equilibrium, J2 return mapping, reversal, Prager hardening and exact Swift recovery. The tests were executed in an isolated JavaScript runtime. They are consistency checks, not independent validation against an FE code or experiments. See [exercises/chapter05.md](exercises/chapter05.md).
 
 ## Scope
 
-These are educational prototypes, not validated constitutive integration software. The geometry is for plane stress, the hardening demonstration is isotropic, and the tensile axis rotation uses an incremental small-deformation associated-flow approximation. The identification exercise uses synthetic data. Full numerical and experimental cross-validation, general stress paths, kinematic hardening, shear and hydraulic bulge tests are planned.
+All applications are educational prototypes. Yield surfaces use RD uniaxial normalization. For Drucker we adopt the conservative interval c ∈ [−3.375, 2.25], stated in §5.2.3; the separately printed upper endpoint in the manuscript's Drucker+L section differs and should be checked. The random-direction convexity check is a diagnostic only, and the 3D wireframe truncates near unbounded hydrostatic directions. Nonsmooth Tresca flow is not unique. CB2001, Yld2000-2d and other models are not implemented in the new lab.
 
-## Maintainer
+The hardening solver uses backward Euler for the Armstrong–Frederick law, small-strain J2 plasticity and isotropic elasticity. Multiaxial examples are strain-controlled, not a general plane-stress FE update. The virtual tests use Hill48, incremental small-deformation associated flow, prescribed rotation or measured strain ratios, and membrane assumptions. They do not model specimen geometry, contact or heterogeneous fields. The book's CPB2x shear figures have not been reproduced. The bulge input indicators and synthetic curve demonstration are distinguished on screen.
 
-Pedro Prates — University of Aveiro, Portugal.
+Identification uses synthetic data only. General inverse FEM, ML training, independent UMMDp/FE validation, full reproduction of the book's figures and experimental datasets remain future work.
 
-The chapter manuscript is not redistributed here. Bibliographic metadata and final figure/equation references can be added when confirmed. The existing ConstitutiveEquivalenceLab repository remains independent.
+The chapter manuscript is not redistributed here. Final bibliographic and equation references can be added when confirmed.
