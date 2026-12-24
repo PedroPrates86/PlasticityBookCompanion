@@ -18,7 +18,7 @@ Fernandes, José Valdemar; Prates, Pedro; Oliveira, Marta (2026). *Elasticidade 
 | 5.2 | [Yield Criteria Lab](https://pedroprates86.github.io/PlasticityBookCompanion/chapter05/5.2-yield-criteria/) | Tresca, von Mises, Hosford, Drucker, Hill48, Drucker+L, isotropic CPB and orthotropic CPB06; section plots, 3D wireframe, directional stresses and r; sampled admissibility diagnostics |
 | 5.3 | [Hardening Lab](https://pedroprates86.github.io/PlasticityBookCompanion/chapter05/5.3-hardening/) | 3D small-strain J2 point update; uniaxial strain loading with zero lateral stresses solved incrementally, imposed multiaxial strain paths; isotropic laws (perfect, linear, Swift, Ludwik, Voce, Voce+linear), Prager and Armstrong–Frederick |
 | 5.4 Standardization and equivalence | [ConstitutiveEquivalenceLab](https://pedroprates86.github.io/ConstitutiveEquivalenceLab/) | Independent existing application |
-| 5.5.1–5.5.2 | [Material Identification Lab](https://pedroprates86.github.io/PlasticityBookCompanion/chapter05/5.5-identification/) | Synthetic data with deterministic noise, Hill48 identification by LM or damped-step Gauss–Newton, Swift fitting, Jacobian and singular-value diagnostics |
+| 5.5.1–5.5.2 | [Material Identification Lab](https://pedroprates86.github.io/PlasticityBookCompanion/chapter05/5.5-identification/) | Synthetic reference data, interactive manual fitting of eight yield criteria and seven isotropic hardening laws, bounded LM/Gauss–Newton, objective map and trajectory, Jacobian diagnostics |
 | 5.5.3 | [Virtual Testing Lab](https://pedroprates86.github.io/PlasticityBookCompanion/chapter05/5.5.3-virtual-testing/) | Off-axis tension with axis rotation; simple shear with three boundary conditions; hydraulic bulge membrane analysis, synthetic hardening-curve reconstruction |
 
 ## Organization
@@ -97,3 +97,10 @@ The Chapter 1 curve treatment now shows the same selected measurement on the for
 ## v0.15 — 3D surfaces, coordinate indices and energy density
 
 The Yield Criteria Lab uses a 160 × 80 sampled surface with depth-sorted shading, optional sparse mesh and orthogonal views. The three-normal-stress section is generated as an open hydrostatic extrusion, not a closed radial surface; other near-degenerate directions are omitted and flagged. Coordinate indices use individual MathML identifiers, italic HTML/SVG subscripts and formatted selected stress coordinates. Plastic work and elastic energy density are expressed in N·mm/mm³ (numerically equal to MPa, mJ/mm³ and MJ/m³). The dimensionless normalized incremental work in §5.1 remains normalized by Y. Section 5.4 was not modified.
+
+## v0.16 — Interactive material identification, reference surfaces and diagnostics
+
+- Material Identification Lab: independent synthetic reference and candidate models; eight criteria and seven isotropic hardening laws; editable and lockable parameters, bounded Levenberg–Marquardt and Gauss–Newton, objective map with selectable parameter axes and a projected accepted trajectory, iteration replay, sensitivities and CSV. Integer exponents are selected manually; the map is a conditional two-dimensional slice, not the full objective in a high-dimensional parameter space. Synthetic directional and hardening observations are independent, not a multiaxial history or FEMU.
+- Yield Criteria Lab: 240 × 120 faces, transparent active and reference surfaces, rotation preview mesh, 2880 × 1800 PNG export, directional and convexity-screening alerts (480 sampled pairs; not a certification).
+- Virtual Testing Lab: dedicated interactive shear specimen diagram with geometry, applied forces, grips and relative material axes. The geometry is a schematic, not to scale, and does not simulate heterogeneity.
+- Section 5.4 remains independent and unchanged.
