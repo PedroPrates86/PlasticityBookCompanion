@@ -1,12 +1,12 @@
 # Plasticity Book Companion
 
-Interactive educational companion to **Elasticidade e Plasticidade — Teoria e Prática**, Chapters 1–6. Maintainer: Pedro Prates, University of Aveiro, Portugal.
+Interactive educational companion to **Elasticidade e Plasticidade — Teoria e Prática**, Chapters 1–6. The book is the primary reference for the platform: the laboratories complement its concepts, notation and organization. Maintainer: Pedro Prates, University of Aveiro, Portugal.
+
+## Primary reference
 
 Fernandes, José Valdemar; Prates, Pedro; Oliveira, Marta (2026). *Elasticidade e Plasticidade — Teoria e Prática*. FCA, 1st edition, October 2026. ISBN 978-972-722-955-0. [Publisher’s catalogue](https://m.fca.pt/pt/catalogo/engenharias/engenharia/elasticidade-e-plasticidade/).
 
 [![Book cover](assets/elasticidade-plasticidade-cover.jpg)](https://m.fca.pt/pt/catalogo/engenharias/engenharia/elasticidade-e-plasticidade/)
-
-Cover © FCA PACTOR Editores, Lda.; design José Manuel Reis; image based on © Green Creator / Adobe Stock Photo. The cover is not part of the MIT-licensed source code. The Oswald font is distributed under its separate [SIL Open Font License](assets/fonts/Oswald-OFL.txt).
 
 [Launch the companion](https://pedroprates86.github.io/PlasticityBookCompanion/) · Version 0.13
 
@@ -59,7 +59,6 @@ Run `node validation/foundations.test.js` for foundational checks, in addition t
 ### Stress Tensor Lab — v0.8
 Interactive orthographic 3D stress element: component and resultant arrows, visible/opposite faces, fixed or automatic stress scale, freely rotating camera and keyboard controls, principal and rotated coordinate frames, and an arbitrary centre plane clipped to the cube with normal/tangential traction decomposition. Book notation: [T], T_n, σ and τ. Arrow lengths are schematic and scaled in MPa; camera motion is not a physical loading history. Numerical checks: `node validation/stress3d.test.js`.
 
-
 ### Labs 1–3 — v0.9
 The virtual tensile test is displacement-controlled and supports direct grip dragging, playback, live diagrams and data export. The post-maximum-force branch uses an explicitly approximate two-zone model (25% initial gauge length continues plastically; outer zone unloads elastically under equal force). No measured data or fracture criterion. Chapter 1 symbols follow the text: F, Δl, l₀, A₀, σ_C, e, σ, ε, εᵖ. Chapter 2 adds orthographic views and intuitive direction/elevation controls for plane normals, fixed/moving rotation conventions, and R with new basis vectors as rows per Eq. (2.19). Chapter 3 overlays an undeformed and deformed cube or displays them side by side, with interpolated homogeneous kinematics and live tensors. Numerical checks: `node validation/interactive-labs.test.js`.
 
@@ -82,7 +81,10 @@ The Strain Tensor Lab adopts the notation of sections 3.1–3.5: three direction
 
 Optional dimension lines annotate the current edge length ratios directly on the element. The companion table shows conventional relative elongation Δl/l₀ alongside the logarithmic measure. In orthogonal views an edge pointing out of the screen is not dimensioned.
 
-
 ## v0.13 — Book identity
 
 Book cover and bibliographic reference, editorial-style condensed headings (Oswald, OFL), white, petroleum blue and orange palette, responsive chapter portal and consistent internal laboratory styling. The independent section 5.4 application is unchanged.
+
+## License
+
+The Plasticity Book Companion applications and source code are distributed under the [MIT License](LICENSE). The referenced book and its cover are not licensed under MIT. The Oswald font is distributed separately under the [SIL Open Font License](assets/fonts/Oswald-OFL.txt).
