@@ -5,6 +5,8 @@ const $=id=>document.getElementById(id), page=document.body.dataset.lab;
 const create=(tag,cls)=>{let e=document.createElement(tag);if(cls)e.className=cls;return e};
 const panel=document.querySelector(".layout>aside"),results=document.querySelector(".layout>div");
 if(!panel||!results)return;
+const layout=panel.parentElement;panel.id=panel.id||"material-parameters";
+const mobileToggle=create("button","mobile-parameters");mobileToggle.type="button";mobileToggle.setAttribute("aria-controls",panel.id);mobileToggle.setAttribute("aria-expanded","false");mobileToggle.textContent="Parâmetros e configurações +";layout.insertBefore(mobileToggle,panel);mobileToggle.addEventListener("click",()=>{const open=layout.classList.toggle("params-open");mobileToggle.setAttribute("aria-expanded",String(open));mobileToggle.textContent=open?"Parâmetros e configurações −":"Parâmetros e configurações +"});
 function group(container,title,ids,open=true){let p=$(container),d=create("details","control-group"),s=create("summary");s.textContent=title;d.append(s);d.open=open;p.append(d);for(let id of ids){let e=$(id);if(e)d.append(e.closest(".control"))}return d}
 function showControl(id,show){let e=$(id);if(e)e.closest(".control").hidden=!show}
 function primary(id,index=0){let e=$(id)?.children[index];if(e)e.classList.add("primary")}

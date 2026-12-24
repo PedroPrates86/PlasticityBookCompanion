@@ -2,7 +2,7 @@
 
 Interactive educational companion to **Chapter 5 — Plasticity** (*Plasticidade*). Maintainer: Pedro Prates, University of Aveiro, Portugal.
 
-[Launch the companion](https://pedroprates86.github.io/PlasticityBookCompanion/) · Version 0.4
+[Launch the companion](https://pedroprates86.github.io/PlasticityBookCompanion/) · Version 0.5
 
 ## Chapter map
 
@@ -17,7 +17,7 @@ Interactive educational companion to **Chapter 5 — Plasticity** (*Plasticidade
 
 ## Organization
 
-The page maintains stable section anchors for book links and QR codes. Each new laboratory has a separate HTML page, uses `assets/constitutive.js` for physics and `assets/ui.js` for controls and charts, and `assets/workspace.js` for accessible result tabs, contextual parameter groups and chart exports. Version 0.3 improves the interface, including responsive layouts, paired numeric inputs and sliders, and visual separation of experiments. Version 0.4 uses native MathML for mathematical notation (no external library), typeset graph labels and a restrained technical-book layout. The constitutive library remains unchanged. No external libraries or server-side computation. Download the whole repository to run locally (assets are shared). Section 5.4 and its external repository were not modified in this revision.
+The page maintains stable section anchors for book links and QR codes. Each new laboratory has a separate HTML page, uses `assets/constitutive.js` for physics and `assets/ui.js` for controls and charts, and `assets/workspace.js` for accessible result tabs, contextual parameter groups and chart exports. Version 0.3 improves the interface, including responsive layouts, paired numeric inputs and sliders, and visual separation of experiments. Version 0.4 uses native MathML for mathematical notation (no external library), typeset graph labels and a restrained technical-book layout. Version 0.5 adds a more contemporary responsive workspace, chapter navigation across labs and a collapsible mobile parameter panel, preserving all numerical formulations. The constitutive library remains unchanged. No external libraries or server-side computation. Download the whole repository to run locally (assets are shared). Section 5.4 and its external repository were not modified in this revision.
 
 ## Numerical validation
 
