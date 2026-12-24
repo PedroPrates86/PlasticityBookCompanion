@@ -69,3 +69,9 @@ Run `node validation/interactive-labs.test.js`, `node validation/stress3d.test.j
 ## v0.11 — Three live rotation sliders
 
 The Stress Tensor Lab now offers three simultaneous controls (one per axis in the selected frame). Each slider movement updates the current orientation by its angular increment, about the fixed or instantaneous moving axis. The slider readings are not absolute Euler angles; the interaction history determines the orientation. Changing frame or centering the sliders preserves the current orientation. Reset orientation restores the original coordinate frame.
+
+## v0.12 — Chapter 3 book notation
+
+The Strain Tensor Lab adopts the notation of sections 3.1–3.5: three directional logarithmic strains εxx, εyy, εzz and three engineering angular strains γxy, γxz, γyz (tangent of the change in angle). The element geometry is reconstructed from the six edge lengths/angles via a positive-definite Gram matrix, with an explicit alert for incompatible angular combinations. The geometric representation of section 3.2 is distinguished from the infinitesimal Cauchy strain εij and finite Green–Lagrange strain Eij (both denoted D in the book). The comparison tab follows Figs. 3.8 and 3.10 and the initial/current element overlays are retained. The rigid-body orientation is chosen for visualization, not determined by the six geometric inputs.
+
+Optional dimension lines annotate the current edge length ratios directly on the element. The companion table shows conventional relative elongation Δl/l₀ alongside the logarithmic measure. In orthogonal views an edge pointing out of the screen is not dimensioned.

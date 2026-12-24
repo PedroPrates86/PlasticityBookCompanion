@@ -10,3 +10,5 @@
 .strain-two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:start}.strain-two .matrix-grid{grid-template-columns:1fr}
 body[data-companion=strain] .matrix-block math{font-family:"Times New Roman",serif}
 @media(max-width:1050px){.strain-two{grid-template-columns:1fr}}@media(max-width:720px){.strain-canvas{height:310px}}
+
+.strain-figure-bar .strain-dim-toggle{display:flex;align-items:center;gap:.45rem;white-space:nowrap;align-self:center}.strain-dim-toggle input{width:auto;accent-color:var(--accent,#087e76)}
