@@ -29,3 +29,7 @@ body[data-companion=stress] .math-symbol sub{font-size:.72em;vertical-align:-.22
 .stress-matrices .matrix-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
 @media(max-width:1050px){.stress-two{grid-template-columns:1fr}}
 @media(max-width:720px){.stress-figure-bar{align-items:flex-start}.stress-canvas,.stress-two .stress-canvas{height:340px}.stress-options{gap:6px}.stress-options label{min-width:85px}.stress-options select{max-width:145px}.stress-legend{font-size:11px;gap:8px 12px}}
+
+body[data-companion=stress] .math-symbol.math-tensor{font-style:normal;font-weight:700}
+body[data-companion=stress] .math-symbol.math-upright,body[data-companion=stress] .math-symbol .math-upright{font-style:normal;font-weight:400}
+body[data-companion=stress] .math-symbol .math-index{font-style:italic;font-weight:400}

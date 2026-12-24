@@ -14,6 +14,16 @@ function buildPath(kind,p){
  }
  return {...q,rows,peak:rows[q.imax],end:rows.at(-1).dl,yieldDL:rows.filter(x=>x.p===0).at(-1)?.dl||0,f};
 }
+// Transformation of a single measured point, following book Eqs. (1.2)–(1.3).
+// The engineering quantities remain valid after necking; the real curve
+// obtained from global elongation and volume conservation does not.
+function curvePoint(z,p){
+ const e=z.dl/p.L0,nom=z.F/p.A0,eps=Math.log1p(e);
+ return {dl:z.dl,F:z.F,e,nom,eps,uniform:!z.neck,
+  areaEstimate:z.neck?null:p.A0/(1+e),
+  stressConverted:z.neck?null:nom*(1+e),
+  areaModel:z.A,stressModel:z.F/z.A,localE:z.localE};
+}
 function sample(rows,dl){if(dl<=0)return rows[0];if(dl>=rows.at(-1).dl)return rows.at(-1);let hi=rows.findIndex(x=>x.dl>=dl),a=rows[hi-1],b=rows[hi],t=(dl-a.dl)/(b.dl-a.dl),o={};for(let k of Object.keys(a))o[k]=typeof a[k]==='number'?a[k]+(b[k]-a[k])*t:b[k];return o}
 let progress=0,dispose=null;
 function markup(){return '<div class="tensile-controls"><div class="rig-actions"><button type="button" id="rig-play">▶ Iniciar</button><button type="button" id="rig-reset">Reiniciar</button><button type="button" id="rig-yield">Limite de elasticidade</button><button type="button" id="rig-peak">Força máxima</button></div><label for="rig-travel">Alongamento <span class="math-symbol">Δl</span> [mm] <output id="rig-dl">0.000</output></label><div class="rig-range"><input id="rig-travel" type="range" min="0" max="1" step=".001" value="0"><input id="rig-mm" aria-label="Alongamento em milímetros" type="number" min="0" step=".001" value="0"></div></div><div class="rig-workspace"><div class="rig-machine"><canvas id="rig-canvas" tabindex="0" aria-label="Máquina de tração virtual. Arraste a amarra superior para cima para puxar o provete."></canvas><p class="book-note">Arraste a amarra superior para cima ou use o controlo de alongamento. Recuar revê o percurso, não simula descarga.</p><div id="rig-status" role="status" class="rig-status"></div></div><div class="rig-plots"><div class="chart-card"><div class="chart-head"><h3>Diagrama força – alongamento</h3><div class="chart-actions"><button type="button" data-export="rig-force">SVG</button><button type="button" data-png="rig-force">PNG</button></div></div><div id="rig-force" class="chart"></div></div><div class="chart-card"><div class="chart-head"><h3>Curvas de tração</h3><div class="chart-actions"><button type="button" data-export="rig-stress">SVG</button><button type="button" data-png="rig-stress">PNG</button></div></div><div id="rig-stress" class="chart"></div></div></div></div><p class="book-note" id="rig-note"></p>'}
@@ -54,7 +64,7 @@ function mount(container,kind,p,onData){
   U.metric('stats',[['F [kN]',(z.F/1000).toFixed(2)],['σC [MPa]',z.nom.toFixed(1)],['σ [MPa]'+(z.neck?' (local, aprox.)':''),z.s.toFixed(1)],['e',z.eng.toFixed(4)]]);
   const blue='#226b91',orange='#bc7926',red='#c54f51';
   U.plot('rig-force',[{p:trace.map(x=>[x.dl,x.F/1000]),c:blue},{p:[[dl,z.F/1000]],dots:true,c:red,name:'Estado atual'}],{x:[0,end*1.04],y:[0,maxForce*1.12],xlab:'Δl [mm]',ylab:'F [kN]'});
-  const series=[{p:trace.map(x=>[x.eng,x.nom]),name:'σC – e',c:blue},{p:pre.map(x=>[x.e,x.s]),name:'σ – ε',c:orange},{p:[[z.eng,z.nom]],dots:true,c:blue}];if(!z.neck)series.push({p:[[z.e,z.s]],dots:true,c:orange});
+  const series=[{p:trace.map(x=>[x.eng,x.nom]),name:'Convencional (σC, e)',c:blue},{p:pre.map(x=>[x.e,x.s]),name:'Real (σ, ε)',c:orange},{p:[[z.eng,z.nom]],dots:true,c:blue}];if(!z.neck)series.push({p:[[z.e,z.s]],dots:true,c:orange});
   U.plot('rig-stress',series,{x:[0,maxStrain*1.04],y:[0,maxStress*1.12],xlab:'e, ε',ylab:'σC, σ [MPa]'});
   el.querySelector('#rig-note').textContent=path.interior?'Até à força máxima: deformação uniforme. Após o máximo: modelo didático de duas zonas (25% do comprimento inicial localiza a deformação; exterior descarrega elasticamente). A curva real termina no máximo; não se prevê rotura.':'O máximo de força não foi atingido no intervalo escolhido; apenas deformação homogénea. Aumente a deformação plástica final.';
   if(onData)onData(z,path);
@@ -68,6 +78,7 @@ function mount(container,kind,p,onData){
  c.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','Home','End'].includes(e.key)){e.preventDefault();set(e.key==='Home'?0:e.key==='End'?end:dl+(e.key==='ArrowUp'?1:-1)*end/100)}});
  let observer=new ResizeObserver(()=>{if(el.isConnected)geo=machine(c,sample(rows,dl),path,p);else observer.disconnect()});observer.observe(c);dispose=()=>{pause();observer.disconnect()};paint();
 }
-root.TensileRig={buildPath,sample,markup,mount};
+root.TensileRig={buildPath,curvePoint,sample,markup,mount};
 if(typeof module!=='undefined')module.exports=root.TensileRig;
 })(globalThis);
+

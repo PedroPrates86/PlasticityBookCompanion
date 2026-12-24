@@ -59,3 +59,27 @@ for(const rotation of [0,.82,-1.3]){
 assert.equal(D.geometryMatrix({lx:0,ly:0,lz:0,gxy:-.8,gxz:-.8,gyz:-.8}),null);
 for(let eps of [0,.2,.6,1]){let angle=2*Math.atan(Math.tanh(eps));near(Math.atanh(Math.tan(angle/2)),eps)}
 console.log('PASS: book strain geometry, all six components, angular compatibility, finite strain objectivity.');
+
+
+// Book equations: one measurement, two representations, real conversion only before necking.
+for(const kind of ['Swift','Ludwik','Voce','Hollomon']){
+ const path=T.buildPath(kind,p);
+ for(const z of path.rows){
+  const c=T.curvePoint(z,p);
+  near(c.nom,z.F/p.A0);near(c.e,z.dl/p.L0);near(c.eps,Math.log1p(c.e));
+  near(c.stressModel,z.s,1e-7);
+  if(z.neck){assert.equal(c.stressConverted,null);assert.equal(c.areaEstimate,null);}
+  else{near(c.stressConverted,c.nom*(1+c.e));near(c.areaEstimate*(p.L0+z.dl),p.A0*p.L0,1e-7);assert.ok(c.stressConverted>=c.stressModel-1e-7)}
+ }
+ const x=.1,dx=1e-6,d=(F.law(kind,p,x+dx)-F.law(kind,p,x-dx))/(2*dx);
+ near(F.trueStressRate(kind,p,x),d/(1+d/p.E),1e-5);
+}
+require('../assets/ui.js');
+assert.match(UI.scientific('σC [MPa]'),/<sub class="math-upright">C<\/sub>/);
+assert.match(UI.scientific('σx′x′'),/<sub class="math-index">x′x′<\/sub>/);
+assert.match(UI.scientific('dσ/dεᵖ'),/math-upright">d.*math-upright">p/);
+assert.match(UI.scientific('Δl [mm]'),/math-symbol">l<\/span>/);
+assert.equal(UI.scientific('Curvas reais e convencionais'),'Curvas reais e convencionais');
+assert.ok(!UI.scientific('Wᵖ [MJ/m³]').includes('math-symbol">m'));
+assert.match(UI.scientific('Amin'),/<sub class="math-upright">min/);
+console.log('PASS: tensile measurement conversions, necking validity, true-stress derivative, typographic tokens.');

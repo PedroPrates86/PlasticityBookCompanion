@@ -63,3 +63,15 @@
  .hero-cover figcaption{text-align:left}
  .book-portal .portal-grid{grid-template-columns:1fr}.book-portal .portal-section-title{gap:2px}
 }
+
+
+/* Chapter 1: a single measurement and its two conversions. */
+.treatment-toolbar{border:1px solid var(--line);background:var(--field);padding:12px;margin:10px 0;border-radius:4px}
+.treatment-toolbar label{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.treatment-toolbar output{margin-left:auto;color:var(--blue);font-variant-numeric:tabular-nums}
+.treatment-range{display:flex;gap:14px;align-items:center;margin-top:8px}.treatment-range input{flex:1;min-width:0;accent-color:var(--accent)}
+.treatment-range button{width:auto;margin:0;background:var(--surface);color:var(--blue);border:1px solid var(--line);white-space:nowrap;font-size:12px}
+.treatment-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.treatment-steps math{margin:8px auto;font-size:1.04em}
+.treatment-values th,.treatment-values td{background:transparent;font-size:13px;padding:6px 5px}
+.treatment-values th{font-weight:400}.treatment-values td{font-variant-numeric:tabular-nums}
+@media(max-width:720px){.treatment-steps{grid-template-columns:1fr}}

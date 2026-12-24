@@ -67,3 +67,12 @@ header:not(.portal-header){border-bottom:3px solid var(--book-vivid)}
 .book-panel,.layout>.panel{border-top-color:var(--book-vivid)}
 :root[data-theme="dark"] .chart svg [stroke="#226b91"]{stroke:#94c9e2}
 :root[data-theme="dark"] .chart svg [fill="#226b91"]{fill:#94c9e2}
+
+
+/* Notation convention (book): whole tensors/vectors bold upright, components italic,
+   descriptive indices, units, functions and differential operators upright. */
+.math-symbol{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-style:italic;font-weight:400}
+.math-upright,.math-symbol .math-upright{font-style:normal;font-weight:400}
+.math-symbol.math-tensor{font-style:normal;font-weight:700}
+.math-symbol .math-index{font-style:italic;font-weight:400}
+.math-symbol sub,.math-symbol sup{line-height:0}

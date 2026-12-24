@@ -88,3 +88,8 @@ Book cover and bibliographic reference, editorial-style condensed headings (Oswa
 ## License
 
 The Plasticity Book Companion applications and source code are distributed under the [MIT License](LICENSE). The referenced book and its cover are not licensed under MIT. The Oswald font is distributed separately under the [SIL Open Font License](assets/fonts/Oswald-OFL.txt).
+
+
+## v0.14 — Tensile curve treatment and mathematical typography
+
+The Chapter 1 curve treatment now shows the same selected measurement on the force–elongation and conventional/converted-real curves. It applies the definitions of sections 1.2–1.4 and Eqs. (1.2)–(1.3), stopping the real curve conversion at maximum force. Local post-necking model values are distinguished from quantities inferred from global measurements. The hardening rate uses total logarithmic strain for the Considère comparison. Across the internal labs, scalar symbols are italic, whole vectors/tensors are bold upright where explicitly represented, coordinate indices are italic, and units, numbers, descriptive indices, differential operators and named functions are upright. Native select labels necessarily remain plain text. The independent section 5.4 project was not edited.
