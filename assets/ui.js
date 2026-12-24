@@ -40,6 +40,16 @@ function scientific(value,svg=false){
  return out+esc(s.slice(pos));
 }
 // Apply the same formatting to mathematical tokens in explanatory prose and tables.
+function fixMathIndices(node){
+ if(!node||node.nodeType!==1)return;
+ let list=[];if(node.matches('mi'))list.push(node);list.push(...node.querySelectorAll('math mi'));
+ for(const el of list){
+  const t=el.textContent;if(!/^[xyzijk]+(?:′[xyzijk]*)*$/.test(t)||el.getAttribute('mathvariant')==='normal')continue;
+  if(t.length===1){el.setAttribute('mathvariant','italic');continue}
+  const group=document.createElementNS('http://www.w3.org/1998/Math/MathML','mrow');
+  for(const c of t){const mi=document.createElementNS(group.namespaceURI,c==='′'?'mo':'mi');mi.textContent=c;if(c!=='′')mi.setAttribute('mathvariant','italic');group.append(mi)}el.replaceWith(group)
+ }
+}
 function typesetProse(node){
  if(!node||typeof document==='undefined')return;
  const eligible=t=>{let par=t.parentElement;return par&&!par.closest('math,svg,canvas,script,style,select,option,button,input,textarea,.math-symbol,.math-upright')&&par.closest('p,li,th,h3,.note,.book-note,.stress-formula')&&/[αβγδεηθικλμνξρστυφχψωΔΘΦ]|[A-Za-z][₀₁₂₃₄₅₆₇₈₉ᵖᵉ]/u.test(t.data)};
@@ -47,12 +57,12 @@ function typesetProse(node){
  for(let t of nodes){let html=scientific(t.data);if(html!==esc(t.data)){let template=document.createElement('template');template.innerHTML=html;t.replaceWith(template.content)}}
 }
 if(typeof document!=='undefined'&&typeof MutationObserver!=='undefined'){
- document.addEventListener('DOMContentLoaded',()=>{typesetProse(document.body);const observer=new MutationObserver(records=>{for(let r of records)for(let n of r.addedNodes)typesetProse(n)});observer.observe(document.body,{childList:true,subtree:true})})
+ document.addEventListener('DOMContentLoaded',()=>{fixMathIndices(document.body);typesetProse(document.body);const observer=new MutationObserver(records=>{for(let r of records)for(let n of r.addedNodes){fixMathIndices(n);typesetProse(n)}});observer.observe(document.body,{childList:true,subtree:true})})
 }
 function controls(target,defs,fn){
-$(target).innerHTML=defs.map(d=>{let [id,label,lo,hi,step,x]=d;if(Array.isArray(lo))return '<div class="control"><label for="'+id+'">' +scientific(label)+'</label><select id="'+id+'">'+lo.map(a=>'<option value="'+esc(a[0])+'" '+(a[0]===hi?'selected':'')+'>'+esc(a[1])+'</option>').join("")+'</select></div>';return '<div class="control"><label for="'+id+'">' +scientific(label)+'<output id="'+id+'Out"></output></label><div class="range-row"><input id="'+id+'" type="range" min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+x+'"><input id="'+id+'Num" aria-label="'+esc(label)+' — valor" type="number" min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+x+'"></div></div>'}).join("");
+$(target).innerHTML=defs.map(d=>{let [id,label,lo,hi,step,x]=d;if(Array.isArray(lo)){let coordinates=lo.every(a=>/^[στξεγ][xyz′]+$/.test(a[1]));return '<div class="control"><label for="'+id+'">'+scientific(label)+'</label>'+(coordinates?'<div class="math-select">':'')+'<select id="'+id+'">'+lo.map(a=>'<option value="'+esc(a[0])+'" '+(a[0]===hi?'selected':'')+'>'+esc(a[1])+'</option>').join("")+'</select>'+(coordinates?'<span class="math-select-value" aria-hidden="true"></span></div>':'')+'</div>';}return '<div class="control"><label for="'+id+'">' +scientific(label)+'<output id="'+id+'Out"></output></label><div class="range-row"><input id="'+id+'" type="range" min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+x+'"><input id="'+id+'Num" aria-label="'+esc(label)+' — valor" type="number" min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+x+'"></div></div>'}).join("");
 for(let d of defs){let id=d[0],r=$(id);r.oninput=()=>{refresh();fn()};if(!Array.isArray(d[2])){let n=$(id+"Num");n.onchange=()=>{if(n.value!==""&&Number.isFinite(+n.value)){r.value=Math.max(d[2],Math.min(d[3],+n.value));}refresh();fn()};n.onkeydown=e=>{if(e.key==="Enter")n.blur()}}}
-function refresh(){for(let d of defs)if(!Array.isArray(d[2])){let id=d[0],s=fmt(v(id),Math.max(0,(String(d[4]).split(".")[1]||"").length));$(id+"Out").textContent=s;$(id+"Num").value=s}}refresh();return refresh}
+function refresh(){for(let d of defs){if(Array.isArray(d[2])){let select=$(d[0]),visual=select.parentElement.querySelector('.math-select-value');if(visual)visual.innerHTML=scientific(select.selectedOptions[0]?.textContent||'');continue}let id=d[0],s=fmt(v(id),Math.max(0,(String(d[4]).split(".")[1]||"").length));$(id+"Out").textContent=s;$(id+"Num").value=s}}refresh();return refresh}
 function metric(id,items){$(id).innerHTML=items.map(([a,b])=>'<div class="metric">' +scientific(a)+'<b>'+esc(b)+'</b></div>').join("")}
 const colors=["#226b91","#bc7926","#14856b","#a459aa","#84929c","#c54f51"];
 function plot(id,series,o={}){const W=490,H=350+Math.max(0,Math.ceil(series.filter(a=>a.name).length/2)-1)*16,T=20,B=285,L=o.square?115:69,R=o.square?380:468;

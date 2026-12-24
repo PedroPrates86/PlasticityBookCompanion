@@ -76,3 +76,18 @@ header:not(.portal-header){border-bottom:3px solid var(--book-vivid)}
 .math-symbol.math-tensor{font-style:normal;font-weight:700}
 .math-symbol .math-index{font-style:italic;font-weight:400}
 .math-symbol sub,.math-symbol sup{line-height:0}
+
+/* Mathematical indices and normalized surface viewer */
+.math-symbol .math-index,.math-coordinate{font-family:"Times New Roman",serif;font-style:italic!important;font-weight:400}
+.math-symbol .math-upright{font-style:normal!important}
+math mi[mathvariant="italic"]{font-style:italic}
+.math-select{position:relative}
+.math-select select{color:transparent!important;cursor:pointer}
+.math-select select option{color:var(--ink);background:var(--surface)}
+.math-select-value{position:absolute;left:9px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--ink);font-size:15px}
+body[data-lab="yield"] #surface{aspect-ratio:8/5;width:100%;height:auto;max-height:680px;object-fit:contain;display:block;cursor:grab;border-radius:6px;touch-action:none}
+body[data-lab="yield"] #surface:active{cursor:grabbing}
+body[data-lab="yield"] .view-actions{flex-wrap:wrap;justify-content:flex-start;align-items:center}
+body[data-lab="yield"] .view-actions select{width:auto;min-width:170px;max-width:100%;font-size:12px;padding:5px 8px}
+.math-select select{appearance:none;padding-right:25px}
+.math-select::after{content:"";position:absolute;right:11px;top:calc(50% - 4px);width:7px;height:7px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg);pointer-events:none}

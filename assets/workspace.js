@@ -29,7 +29,7 @@ if(page==="fundamentals"){
  $("sectionControls").classList.add("compact-controls");$("viewCtrls").classList.add("compact-controls");$("params").before($("tools"));
  chart("locus","Corte normalizado","plot-single");for(let [id,label] of [["sig","Tensão de cedência σ(α) / Y"],["tau","Tensão de corte τ(α) / Y"],["r","Coeficiente de Lankford r(α)"]])chart(id,label);
  let equationBody=equation($("model").closest(".control"),$("formula").innerHTML,false);new MutationObserver(()=>{equationBody.innerHTML=$("formula").innerHTML}).observe($("formula"),{childList:true,subtree:true});
- let canvas=$("surface"),a=create("div","view-actions");for(let [label,action] of [["−","out"],["+","in"],["Repor vista","reset"]]){let b=create("button");b.textContent=label;b.setAttribute("aria-label",action==="out"?"Reduzir zoom":action==="in"?"Aumentar zoom":label);b.onclick=()=>canvas.dispatchEvent(new CustomEvent("view-action",{detail:action}));a.append(b)}let png=create("button");png.type="button";png.textContent="PNG";png.title="Exportar superfície 3D";png.onclick=()=>canvas.dispatchEvent(new CustomEvent("export-surface"));a.append(png);canvas.before(a);
+ let canvas=$("surface"),a=create("div","view-actions");for(let [label,action] of [["−","out"],["+","in"],["1–2","xy"],["1–3","xz"],["2–3","yz"],["Repor vista","reset"]]){let b=create("button");b.textContent=label;b.setAttribute("aria-label",action==="out"?"Reduzir zoom":action==="in"?"Aumentar zoom":label);b.onclick=()=>canvas.dispatchEvent(new CustomEvent("view-action",{detail:action}));a.append(b)}let mode=create("select");mode.id="surface-mode";mode.setAttribute("aria-label","Representação da superfície");for(let [value,label] of [["solid","Superfície sombreada"],["mesh","Superfície + malha"],["wire","Malha"]]){let opt=create("option");opt.value=value;opt.textContent=label;mode.append(opt)}mode.onchange=()=>canvas.dispatchEvent(new CustomEvent("surface-style"));a.prepend(mode);let png=create("button");png.type="button";png.textContent="PNG";png.title="Exportar superfície 3D";png.onclick=()=>canvas.dispatchEvent(new CustomEvent("export-surface"));a.append(png);canvas.before(a);
  let title=create("h3");title.textContent="Parâmetros do critério";$("params").before(title);let sync=()=>{title.hidden=$("params").children.length===0};new MutationObserver(sync).observe($("params"),{childList:true});sync();
  tabs(results,sections,["Superfície 2D","Superfície 3D","Resposta direcional","Formulação e exercícios"]);
 }else if(page==="hardening"){
@@ -51,3 +51,4 @@ if(page==="fundamentals"){
  tabs(results,sections,["Resultados","Formulação e interpretação","Exercícios e casos"]);
 }
 })();
+
