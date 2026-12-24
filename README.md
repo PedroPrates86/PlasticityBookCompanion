@@ -49,3 +49,6 @@ The portal now covers all six chapters, retaining the existing repository name a
 - Original synthetic examples and calculations only; no book figures, confidential manuscript or experimental datasets distributed. Industrial benchmarks, complete general anisotropy, additional yield/hardening criteria, and ML notebooks remain future extensions.
 
 Run `node validation/foundations.test.js` for foundational checks, in addition to the prior constitutive tests.
+
+### Stress Tensor Lab — v0.8
+Interactive orthographic 3D stress element: component and resultant arrows, visible/opposite faces, fixed or automatic stress scale, freely rotating camera and keyboard controls, principal and rotated coordinate frames, and an arbitrary centre plane clipped to the cube with normal/tangential traction decomposition. Book notation: [T], T_n, σ and τ. Arrow lengths are schematic and scaled in MPa; camera motion is not a physical loading history. Numerical checks: `node validation/stress3d.test.js`.

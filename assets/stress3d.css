@@ -1,0 +1,31 @@
+/* Stress lab: compact interactive scientific figure and book-style typography. */
+body[data-companion=stress] .math-symbol{font-family:"Times New Roman","Cambria Math",serif;font-size:1.16em;font-style:italic;font-weight:400}
+body[data-companion=stress] .math-symbol sub{font-size:.72em;vertical-align:-.22em}
+.stress-figure{border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--graph-bg);margin:10px 0 12px}
+.stress-canvas{display:block;width:100%;height:clamp(310px,39vw,410px);border:0;border-radius:0;background:var(--graph-bg);cursor:grab;touch-action:none}
+.stress-canvas:active{cursor:grabbing}.stress-canvas:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.stress-figure-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px;padding:10px;background:var(--field);border-bottom:1px solid var(--line)}
+.stress-options,.stress-actions{display:flex;align-items:end;flex-wrap:wrap;gap:8px}
+.stress-options label{display:grid;gap:3px;font-size:11px;color:var(--muted)}
+.stress-figure select,.stress-figure button{width:auto;min-height:32px;margin:0;padding:5px 9px;border-radius:4px;background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:12px}
+.stress-figure button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.stress-check{display:flex;align-items:center;gap:4px;font-size:12px;min-height:32px}
+.stress-check input{width:auto;accent-color:var(--accent)}
+.stress-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;padding:9px 12px;border-top:1px solid var(--line)}
+.stress-legend span:before{content:"";display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px;background:currentColor}
+.normal-stress-key{color:#007f76}.shear-key{color:#b66a12}.traction-key{color:#8d399f}.normal-key{color:#235da4}.axis-key{color:var(--ink)}.new-axis-key{color:#408329}
+:root[data-theme=dark] .normal-stress-key{color:#72ddcf}:root[data-theme=dark] .shear-key{color:#f4b65e}:root[data-theme=dark] .traction-key{color:#e7a5fa}:root[data-theme=dark] .normal-key{color:#8fbeff}:root[data-theme=dark] .new-axis-key{color:#a6e78b}
+.stress-hint,.stress-scale{padding:0 12px 8px;margin:0}.stress-scale{font-size:11px}
+.stress-formula{font-family:"Times New Roman",serif;font-size:1.05rem}
+.stress-matrix{display:flex;align-items:center;gap:4px;justify-content:center;width:max-content;max-width:none;margin:7px auto;color:var(--ink)}
+.stress-matrix .matrix-bracket{align-self:stretch;width:7px;border:1.6px solid currentColor;border-right:0;flex:none;margin:2px 0}
+.stress-matrix .matrix-bracket:last-child{border:1.6px solid currentColor;border-left:0}
+.stress-matrix table{border:0;border-collapse:separate;width:auto;margin:0;font:17px/1.2 "Times New Roman",serif;font-variant-numeric:tabular-nums;background:transparent}
+.stress-matrix td{border:0;padding:2px 6px;background:transparent;text-align:right}
+.stress-matrix .matrix-prefix{font:italic 17px "Times New Roman",serif;white-space:nowrap;margin-right:3px}
+.stress-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;align-items:start}.stress-two .stress-canvas{height:340px}
+.stress-two .chart-card{align-self:stretch;margin-top:10px}
+.stress-two .chart svg{max-height:430px}
+.stress-matrices .matrix-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+@media(max-width:1050px){.stress-two{grid-template-columns:1fr}}
+@media(max-width:720px){.stress-figure-bar{align-items:flex-start}.stress-canvas,.stress-two .stress-canvas{height:340px}.stress-options{gap:6px}.stress-options label{min-width:85px}.stress-options select{max-width:145px}.stress-legend{font-size:11px;gap:8px 12px}}
