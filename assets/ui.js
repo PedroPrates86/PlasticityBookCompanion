@@ -44,10 +44,10 @@ function fixMathIndices(node){
  if(!node||node.nodeType!==1)return;
  let list=[];if(node.matches('mi'))list.push(node);list.push(...node.querySelectorAll('math mi'));
  for(const el of list){
-  const t=el.textContent;if(!/^[xyzijk]+(?:′[xyzijk]*)*$/.test(t)||el.getAttribute('mathvariant')==='normal')continue;
+  const t=el.textContent;if(!/^[xyzijk]+(?:′[xyzijk]*)*[0-9]*$/.test(t)||el.getAttribute('mathvariant')==='normal')continue;
   if(t.length===1){el.setAttribute('mathvariant','italic');continue}
   const group=document.createElementNS('http://www.w3.org/1998/Math/MathML','mrow');
-  for(const c of t){const mi=document.createElementNS(group.namespaceURI,c==='′'?'mo':'mi');mi.textContent=c;if(c!=='′')mi.setAttribute('mathvariant','italic');group.append(mi)}el.replaceWith(group)
+  for(const c of t){const mi=document.createElementNS(group.namespaceURI,c==='′'?'mo':/^[0-9]$/.test(c)?'mn':'mi');mi.textContent=c;if(mi.localName==='mi')mi.setAttribute('mathvariant','italic');group.append(mi)}el.replaceWith(group)
  }
 }
 function typesetProse(node){
